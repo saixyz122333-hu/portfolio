@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - SAI VIKRAM ADITHYA PAKA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Dark cinema hall gradient: deep black to warm amber */
+            background: radial-gradient(circle at top, #1f1f1f 0%, #050608 45%, #000000 100%);
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #111111 0%, #1b1b1b 60%, #2d1b00 100%);
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        h1 {
+            color: #f5f5f5;
+            font-size: 2.7rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: #fbbd61;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            color: #d8d8d8;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            background: rgba(12, 12, 12, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ec7532;
+            color: #f5f5f5;
+        }
+
+        .contact-item strong {
+            color: #fbbd61;
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            background: rgba(10, 10, 10, 0.96);
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.8);
+            border: 1px solid rgba(236, 117, 50, 0.35);
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.7rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ec7532;
+            padding-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08rem;
+        }
+
+        h3 {
+            color: #fbbd61;
+            font-size: 1.15rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.06rem;
+        }
+
+        .work-sample {
+            background: radial-gradient(circle at top left, #1c1c1c 0%, #090909 60%, #050505 100%);
+            border: 1px solid rgba(248, 248, 248, 0.06);
+            border-left: 4px solid #ec7532; /* film-strip orange */
+            border-radius: 8px;
+            padding: 20px 22px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .work-sample::before {
+            /* subtle light beam like projector */
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(120deg, rgba(255,255,255,0.08), transparent 60%);
+            transform: skewX(-20deg);
+            pointer-events: none;
+        }
+
+        .work-sample:hover {
+            box-shadow: 0 18px 40px rgba(0,0,0,0.9);
+            transform: translateY(-4px);
+            border-color: rgba(251,189,97,0.7);
+        }
+
+        .work-sample h4 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .work-sample .category {
+            display: inline-block;
+            background: linear-gradient(135deg, #ec7532 0%, #fbbd61 100%);
+            color: #111111;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+        }
+
+        .work-sample p,
+        .work-sample li {
+            color: #e0e0e0;
+            font-size: 0.94rem;
+        }
+
+        .link-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .link-card {
+            background: radial-gradient(circle at top, #1b1b1b 0%, #080808 70%);
+            border: 1px solid rgba(248,248,248,0.08);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            background: radial-gradient(circle at top, #222222 0%, #0b0b0b 70%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transform: translateY(-3px);
+        }
+
+        .link-card h4 {
+            color: #fbbd61;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04rem;
+        }
+
+        .link-card p {
+            font-size: 0.9rem;
+            color: #d0d0d0;
+            margin-bottom: 12px;
+        }
+
+        .link-card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #ec7532 0%, #fbbd61 100%);
+            color: #111111;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s ease, transform 0.2s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .link-card a:hover {
+            transform: translateY(-1px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: radial-gradient(circle at top, #242424 0%, #050505 75%);
+            color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(236,117,50,0.4);
+        }
+
+        .stat-box .number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #fbbd61;
+        }
+
+        .stat-box .label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .platform-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .platform-item {
+            background: rgba(20,20,20,0.95);
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #ec7532;
+            font-weight: 600;
+            color: #f5f5f5;
+            font-size: 0.9rem;
+        }
+
+        .note {
+            background: rgba(13,13,13,0.95);
+            border-left: 4px solid #fbbd61;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+            font-size: 0.95rem;
+        }
+
+        .certificate-badge {
+            display: inline-block;
+            background: rgba(15,15,15,0.95);
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 5px;
+            color: #fbbd61;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid rgba(248,248,248,0.08);
+        }
+
+        .footer {
+            text-align: center;
+            color: #e0e0e0;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #fbbd61;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.9rem; }
+            h2 { font-size: 1.3rem; }
+            .header, .section { padding: 25px 18px; }
+            .work-sample { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1>Portfolio</h1>
+        <p class="subtitle">SAI VIKRAM ADITHYA PAKA</p>
+        <p>📊 Data-Driven | 🎬 Creative | 📈 Results-Focused</p>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <strong>📧 Email:</strong><br>
+                <a href="mailto:adithya.paka@gmail.com">adithya.paka@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <strong>📱 Phone:</strong><br>
+                +91-8328603717
+            </div>
+            <div class="contact-item">
+                <strong>📍 Location:</strong><br>
+                Hyderabad, India
+            </div>
+            <div class="contact-item">
+                <strong>🔗 LinkedIn:</strong><br>
+                <a href="https://linkedin.com/in/saivikramadithyapaka" target="_blank">linkedin.com/in/saivikramadithyapaka</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Samples Section -->
+    <div class="section">
+        <h2>💼 Work Samples & Case Studies</h2>
+
+        <h3>🎬 Project 1: Web Series Strategy - Episodic Storytelling</h3>
+        <div class="work-sample">
+            <span class="category">Creator Economy & Content Strategy</span>
+            <h4>86% Completion Rate vs 55% Industry Average</h4>
+            <p><strong>Description:</strong> Developed data-driven episodic storytelling framework for multiple web series, resulting in exceptional audience retention and monetization.</p>
+
+            <p><strong>Deliverables:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>📝 Ghost Script writing & narrative structure (35+ episodes written)</li>
+                <li>📊 Viewer retention analysis & optimization strategies</li>
+                <li>🎬 Platform-specific content adaptation (YouTube, OTT, Shorts)</li>
+                <li>💰 Monetization strategy (₹12L+ combined revenue)</li>
+                <li>👥 Creator collaboration framework</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Samples Generated:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>✅ Web series scripts (Ghost Writing)</li>
+                <li>✅ Narrative structure documentation</li>
+                <li>✅ YouTube Analytics reports (retention, engagement)</li>
+                <li>✅ Audience research & insights</li>
+                <li>✅ Creator testimonials & success stories</li>
+                <li>✅ Monetization breakdown reports</li>
+            </ul>
+        </div>
+
+        <h3>📊 Project 2: Rananu E-Commerce Brand Growth</h3>
+        <div class="work-sample">
+            <span class="category">Social Media Analytics</span>
+            <h4>Audience Growth | Revenue Impact</h4>
+            <p><strong>Description:</strong> Complete social media strategy and execution for e-commerce brand, including content calendar creation, community management, and performance optimization.</p>
+
+            <p><strong>Deliverables:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>📈 Instagram strategy & content calendar (5 posts/week)</li>
+                <li>🧪 A/B testing framework (carousel vs static: 2.5x engagement improvement)</li>
+                <li>📊 Monthly performance reports with analytics dashboards</li>
+                <li>💰 Sales tracking and ROI analysis (0 to ₹1.6L revenue)</li>
+                <li>👥 Community engagement strategies (200+ repeat customers)</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Samples Generated:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>✅ Instagram/Facebook Insights & analytics reports</li>
+                <li>✅ Content calendar templates & posting schedules</li>
+                <li>✅ A/B testing results & performance comparisons</li>
+                <li>✅ Customer testimonials & case studies</li>
+            </ul>
+        </div>
+
+        <h3>📊 Project 3: Analytics Dashboard - Data Transformation</h3>
+        <div class="work-sample">
+            <span class="category">Data Analytics & BI</span>
+            <h4>Artificial Inventions: 90% Reporting Time Reduction</h4>
+            <p><strong>Description:</strong> Designed and built unified analytics infrastructure combining 5+ data sources with automated dashboards and real-time reporting.</p>
+
+            <p><strong>Technical Stack:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>🗄️ SQL (data extraction, transformation, aggregation)</li>
+                <li>📊 Tableau (dashboard design & visualization)</li>
+                <li>📈 Power BI (real-time reports & monitoring)</li>
+                <li>🔌 API integrations (Instagram, Facebook, YouTube, Google Analytics)</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Dashboards Built:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>✅ Executive Summary Dashboard (1-page KPIs)</li>
+                <li>✅ Platform Deep-Dive Analysis (channel-wise performance)</li>
+                <li>✅ Campaign ROI Tracking (real-time metrics)</li>
+                <li>✅ Audience Insights Dashboard (demographics & growth trends)</li>
+                <li>✅ Real-Time Alerts System (automated notifications)</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Samples Generated:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>✅ SQL query examples (production-ready code)</li>
+                <li>✅ Dashboard Creations (Tableau & Power BI)</li>
+                <li>✅ Database schema documentation</li>
+                <li>✅ Performance optimization reports</li>
+                <li>✅ API integration documentation</li>
+            </ul>
+        </div>
+
+        <h3>🎭 Project 4: International University Events & Creative Scriptwriting</h3>
+        <div class="work-sample">
+            <span class="category">Creative Storytelling & Global Cultural Narratives & Event Scriptwriting</span>
+            <h4>International University Associations & Short Films</h4>
+            <p><strong>Description:</strong> Developed professional scripts for international university association cultural events and worked as a ghostwriter for short films, delivering structured, audience-centric narratives aligned with global themes, multicultural audiences, and institutional or creative objectives.</p>
+
+            <p><strong>Deliverables:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>🎤 Cultural event scripts for international university associations</li>
+                <li>📝 Event flow scripting (openings, transitions, keynote introductions, closures)</li>
+                <li>🎬 Short film scripts & ghostwritten screenplays</li>
+                <li>🌍 Culturally adaptive storytelling for global audiences</li>
+                <li>🎯 Messaging alignment with institutional branding & creative vision</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Samples Generated:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>✅ University cultural event scripts (sanitized / redacted)</li>
+                <li>✅ Event run-of-show & stage flow documents</li>
+                <li>✅ Short film scripts & story outlines (ghostwritten)</li>
+                <li>✅ Dialogue samples & narrative frameworks</li>
+                <li>✅ Audience engagement feedback & post-event summaries</li>
+            </ul>
+        </div>
+
+        <h3>🎭 Project 5: Script & Screenplay - Event Management</h3>
+        <div class="work-sample">
+            <span class="category">Event Management & Content Creation</span>
+            <h4>10,000+ Attendees [Overall] | 15+ Original Scripts | Budget Planning</h4>
+            <p><strong>Description:</strong> Authored and curated professional scripts for association and cultural events, tailoring content to suit diverse audiences, themes, and organizational objectives. Developed structured event flows including opening addresses, transitions, keynote introductions, cultural segments, and closing notes, ensuring seamless coordination, audience engagement, and brand alignment throughout the event.</p>
+
+            <p><strong>Deliverables:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>📝 Program scripts (15+ original scripts for live performances)</li>
+                <li>📊 Event coordination & management documentation</li>
+                <li>🎤 Emcee notes & host scripts</li>
+                <li>📱 Social media marketing strategy (100K+ impressions)</li>
+                <li>💼 Sponsorship proposals & partnerships (10+ brands)</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Samples Generated:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>✅ Program scripts (sample performances)</li>
+                <li>✅ Event planning documentation</li>
+                <li>✅ Social media analytics (Instagram, Facebook campaigns)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Skills & Expertise Section -->
+    <div class="section">
+        <h2>🛠️ Skills & Technical Expertise</h2>
+
+        <h3>Data & Analytics Tools</h3>
+        <div class="platform-list">
+            <div class="platform-item">📊 SQL Databases</div>
+            <div class="platform-item">📈 Tableau</div>
+            <div class="platform-item">📊 Power BI</div>
+            <div class="platform-item">🔍 Google Analytics</div>
+            <div class="platform-item">📱 Meta Business Suite</div>
+            <div class="platform-item">🎬 YouTube Analytics</div>
+            <div class="platform-item">📊 Excel/Sheets</div>
+            <div class="platform-item">🔗 API Integration</div>
+        </div>
+
+        <h3>Social Media Platforms</h3>
+        <div class="platform-list">
+            <div class="platform-item">📸 Instagram</div>
+            <div class="platform-item">👥 Facebook</div>
+            <div class="platform-item">🎬 YouTube</div>
+            <div class="platform-item">🎵 TikTok [US]</div>
+            <div class="platform-item">💼 LinkedIn</div>
+            <div class="platform-item">🔔 Notifications</div>
+            <div class="platform-item">📊 Insights</div>
+            <div class="platform-item">🎯 Ads Manager</div>
+        </div>
+
+        <h3>Content & Design Tools</h3>
+        <div class="platform-list">
+            <div class="platform-item">🎨 Canva</div>
+            <div class="platform-item">🎬 Adobe Premiere</div>
+            <div class="platform-item">🎨 Adobe Photoshop</div>
+            <div class="platform-item">📐 Adobe XD</div>
+            <div class="platform-item">🎬 Film Editing</div>
+            <div class="platform-item">📝 Screenplay</div>
+        </div>
+    </div>
+
+    <!-- Certifications & Recognition -->
+    <div class="section">
+        <h2>🏆 Certifications & Recognition</h2>
+
+        <h3>Professional Certifications</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+            <div class="certificate-badge">✅ Google Analytics Certified</div>
+            <div class="certificate-badge">✅ Tableau Desktop Specialist</div>
+            <div class="certificate-badge">✅ Artificial Intelligence</div>
+            <div class="certificate-badge">✅ Machine Learning</div>
+            <div class="certificate-badge">✅ Cyber-security Expert</div>
+            <div class="certificate-badge">✅ Digital Marketing</div>
+        </div>
+
+        <h3>Awards & Recognition</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 15px;">
+            <div class="certificate-badge">🏆 Best Innovative Idea - E-Summit GNU 2018</div>
+            <div class="certificate-badge">🏆 Startup India Recognition 2018</div>
+            <div class="certificate-badge">🏆 Excellence in Volunteering 2018</div>
+            <div class="certificate-badge">🏆 International Speaker 2019-2024</div>
+        </div>
+
+        <h3>Professional Memberships</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 15px;">
+            <div class="certificate-badge">🌐 American Marketing Association (AMA)</div>
+            <div class="certificate-badge">🌐 Association for Information Systems (AIS)</div>
+            <div class="certificate-badge">🌐 Business Analytics Club</div>
+            <div class="certificate-badge">🌐 Indian Student Association</div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="section">
+        <h2>📊 Key Statistics & Impact</h2>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="number">7+</div>
+                <div class="label">Years Experience</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">20+</div>
+                <div class="label">Keynote Speeches</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">50+</div>
+                <div class="label">Professionals Trained</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">45+</div>
+                <div class="label">Scripted Stories</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">25+</div>
+                <div class="label">Managed Events</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">10K+</div>
+                <div class="label">Event Attendees</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Access Samples -->
+    <div class="section">
+        <h2>📥 Work Samples & Portfolio Availability Note</h2>
+
+        <div class="note">
+            <strong>📌 Note:</strong> Most of my work has been executed in a backend capacity, including scripting and ghostwriting for short films and international university cultural projects, where authorship and public credit were not assigned. These scripts and stories were developed out of my passion for the creative and media industry rather than for portfolio visibility, which is why formal samples, public links, or event photographs are not currently available.
+            <br><br>
+            That said, I am confident in my abilities and would be glad to demonstrate my skills through original samples, test assignments, or live discussions if given the opportunity. I am fully committed to showcasing the quality, creativity, and strategic thinking I bring to my work.
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="section" style="background: radial-gradient(circle at top, #1b1b1b 0%, #080808 70%); border: 1px solid rgba(236,117,50,0.5);">
+        <h2>⚡ Quick Links</h2>
+
+        <div class="link-group">
+            <div class="link-card">
+                <h4>LinkedIn</h4>
+                <p>Professional profile with full experience and recommendations</p>
+                <a href="https://linkedin.com/in/saivikramadithyapaka" target="_blank">Visit Profile →</a>
+            </div>
+
+            <div class="link-card">
+                <h4>Email</h4>
+                <p>Direct communication for discussions or opportunities</p>
+                <a href="mailto:adithya.paka@gmail.com">Send Email →</a>
+            </div>
+
+            <div class="link-card">
+                <h4>Phone</h4>
+                <p>Call for portfolio walkthrough or discussion</p>
+                <a href="tel:+918328603717">Call Now →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>Ready to discuss your requirements?</strong></p>
+        <p>📧 <a href="mailto:adithya.paka@gmail.com">adithya.paka@gmail.com</a> | 📱 +91-8328603717 | 📍 Hyderabad, India | 💼 Open to On-site / Hybrid Opportunities</p>
+        <p style="margin-top: 20px; opacity: 0.8;">© SAI VIKRAM ADITHYA PAKA | All Rights Reserved</p>
+    </div>
+</div>
+
+</body>
+</html>
